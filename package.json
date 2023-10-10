@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "dayjs": "^1.11.10",
+    "firebase": "^10.4.0",
+    "ip": "^1.1.8",
+    "mineflayer": "^4.14.0",
+    "prompt-sync": "^4.2.0"
+  }
+}
