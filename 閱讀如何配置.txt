@@ -3,3 +3,5 @@
 uplimit=賭博單筆最高金額限制設定(含你設定的金額)
 downlimit=賭博單筆最低金額限制設定(含你設定的金額)
 signmoney=簽到金額設定
+signtimegate=簽到時間間隔(小時為單位)
+//decrypted.js為解密程序，請勿洩漏
