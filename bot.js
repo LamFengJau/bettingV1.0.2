@@ -4,28 +4,24 @@ const prompt = require('prompt-sync')();
 const fs = require('fs');
 const dayjs = require('dayjs');
 const ip = require('ip');
+const { Client, GatewayIntentBits, REST } = require('discord.js');
+const { Routes } = require('discord-api-types/v9');
+
 const localIp = ip.address();
 let money;
 let moneyprevious;
 let signtimegate = '';
-let accessibleip ='fe80::a894:945a:c4f3:8e2e';
-let addcrypto = '';
+let accessibleip ='fe80::a894:945a:c4f3:8e2e'; // 驗證地址
 
 require('dns').lookup(require('os').hostname(), function (err, add, fam) {
-  let addcrypto = ''; 
   if (add !== accessibleip) {
-    const encryptionKey = crypto.randomBytes(32);
-    const iv = crypto.randomBytes(16);
-    const cipher = crypto.createCipheriv('aes-256-cbc', encryptionKey, iv);
-    let addcrypto = ''; 
-  
-    addcrypto = cipher.update(add, 'utf8', 'hex');
-    addcrypto += cipher.final('hex');
-  
-    console.log("確認已經購買者請回傳此段消息(在目錄下有一個verify.txt)給作者換新檔案!:" + addcrypto);
+    var encrypted = btoa(add)
+    console.log("確認已經購買者請回傳此段消息(在目錄下有一個verify.txt)給作者換新檔案!:" + encrypted);
     console.log("你不被允許使用，請購買使用權限或者詢問作者DC:fxengjau，若已購買者，請詢問作者獲取新憑證檔案");
+//解碼器在decrypted.js 請將encrypted改成獲取到的憑證字串
+    
   
-    fs.appendFile('verify.json', addcrypto, (err) => {
+    fs.writeFile('verify.json', encrypted, (err) => {
       if (err) {
         console.error('追加文件出錯：', err);
       } else {
@@ -46,16 +42,8 @@ function delay(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-///////////////////////////////////////////////////////////////////////////////////
-//解密方法decrypto solution//
-//const decipher = crypto.createDecipheriv('aes-256-cbc', encryptionKey, iv);
-//let decryptedData = decipher.update(addcrypto, 'hex', 'utf8');
-//decryptedData += decipher.final('utf8');
-
-//console.log('解密密碼:', decryptedData);
 
 
-//////////////////////////////////////////////////////////////////////////////////
 let acc = '';
 let pwd = '';
 let jsonData;
@@ -81,8 +69,6 @@ function getCurrentTime() {
 }
 
 let betrecordfordiscord = '';
-const { Client, GatewayIntentBits,REST } = require('discord.js');
-const { Routes } = require('discord-api-types/v9')
 const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
