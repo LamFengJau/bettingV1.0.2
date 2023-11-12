@@ -1,8 +1,1 @@
-{
-  "uplimit":"1234", 
-  "downlimit":"1",
-  "signmoney":"100",
-  "signtimegate":"1",
-  "acc":"電子郵件",
-  "pwd":"密碼"
-}
+{"uplimit":1,"downlimit":0,"signmoney":10,"signtimegate":"24","acc":"微軟電子郵件","pwd":"微軟密碼","odds":1.85}

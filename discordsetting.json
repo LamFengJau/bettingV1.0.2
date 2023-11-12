@@ -1,3 +1,6 @@
 {
-  "token": "Entry Your Token 輸入你的DC機器人憑證"
+  "token": "換成你的TOKEN",
+  "GuildId":"伺服器ID",
+  "clientId":"在discord developer 你的bot設定有clientID",
+  "ChannelId":"發送對賭消息群組ID"
 }
